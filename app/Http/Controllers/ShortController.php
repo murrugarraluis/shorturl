@@ -3,10 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ShortUrlStoreRequest;
-use App\Models\ShortUrl;
 use App\Services\QrCodeService;
 use App\Services\ShortUrlService;
-use SimpleSoftwareIO\QrCode\Facades\QrCode;
 
 class ShortController extends Controller
 {
@@ -36,7 +34,7 @@ class ShortController extends Controller
             ->with(compact('shortUrl', 'qrCode'));
     }
 
-    public function redirect($code)
+    public function redirectToOriginalURL($code)
     {
         $short = $this->shortUrlService->getShortUrlByCode($code);
         return redirect($short->original_url);
