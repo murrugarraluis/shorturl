@@ -26,6 +26,12 @@ class ShortUrlService
         ]);
     }
 
+    public function generateShortUrl(string $originalUrl): string
+    {
+        $shortUrl = $this->create($originalUrl);
+        return url("/r/{$shortUrl->code}");
+    }
+
     public function getShortUrlByCode(string $code): ShortUrl
     {
         return ShortUrl::where('code', $code)->firstOrFail();

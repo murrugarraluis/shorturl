@@ -4,16 +4,21 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\ShortUrlStoreRequest;
 use App\Models\ShortUrl;
+use App\Services\QrCodeService;
 use App\Services\ShortUrlService;
 use SimpleSoftwareIO\QrCode\Facades\QrCode;
 
 class ShortController extends Controller
 {
-    protected ShortUrlService $service;
+    protected ShortUrlService $shortUrlService;
+    protected QrCodeService $qrCodeService;
 
-    public function __construct(ShortUrlService $service)
-    {
-        $this->service = $service;
+    public function __construct(
+        ShortUrlService $shortUrlService,
+        QrCodeService $qrCodeService
+    ) {
+        $this->shortUrlService = $shortUrlService;
+        $this->qrCodeService = $qrCodeService;
     }
 
     public function index()
@@ -23,21 +28,15 @@ class ShortController extends Controller
 
     public function store(ShortUrlStoreRequest $request)
     {
-        $short = $this->service->create($request->input('url'));
+        $shortUrl = $this->shortUrlService->generateShortUrl($request->input('url'));
+        $qrCode = $this->qrCodeService->generate($shortUrl);
 
-        $shortUrl = url("/r/{$short->code}");
-
-        $qrCode = QrCode::size(200)->generate($shortUrl);
-
-        return view('home', [
-            'shortUrl' => $shortUrl,
-            'qrCode' => $qrCode
-        ]);
+        return view('home', compact('shortUrl', 'qrCode'));
     }
 
     public function redirect($code)
     {
-        $short = $this->service->getShortUrlByCode($code);
+        $short = $this->shortUrlService->getShortUrlByCode($code);
         return redirect($short->original_url);
     }
 }
