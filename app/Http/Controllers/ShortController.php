@@ -28,10 +28,11 @@ class ShortController extends Controller
     {
         $shortUrl = $this->shortUrlService->generateShortUrl($request->input('url'));
         $qrCode = $this->qrCodeService->generate($shortUrl);
+        $qrCodePng = $this->qrCodeService->generate($shortUrl, 'png');
 
         return redirect()
             ->route('home')
-            ->with(compact('shortUrl', 'qrCode'));
+            ->with(compact('shortUrl', 'qrCode','qrCodePng'));
     }
 
     public function redirectToOriginalURL($code)

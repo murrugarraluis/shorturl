@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Adapters;
 
 use App\Contracts\QrCodeGeneratorInterface;
@@ -10,8 +11,11 @@ class SimpleQrCodeAdapter implements QrCodeGeneratorInterface
     {
     }
 
-    public function generate(string $url): string
+    public function generate(string $url, string $type): string
     {
-        return $this->qrCode->size(200)->generate($url);
+        return $this->qrCode
+            ->format($type)
+            ->size(200)
+            ->generate($url);
     }
 }
