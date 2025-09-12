@@ -12,7 +12,7 @@
         {{ __('shortener.title') }}
     </h1>
 
-    <form method="POST" action="{{ url('/shortener') }}" class="flex flex-col gap-4">
+    <form method="POST" action="{{ route('shortener') }}" class="flex flex-col gap-4">
         @csrf
         <input
             type="url"
