@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\ShortUrlStoreRequest;
 use App\Models\ShortUrl;
 use App\Services\ShortUrlService;
+use SimpleSoftwareIO\QrCode\Facades\QrCode;
 
 class ShortController extends Controller
 {
@@ -24,8 +25,13 @@ class ShortController extends Controller
     {
         $short = $this->service->create($request->input('url'));
 
+        $shortUrl = url("/r/{$short->code}");
+
+        $qrCode = QrCode::size(200)->generate($shortUrl);
+
         return view('home', [
-            'shortUrl' => url("/r/{$short->code}")
+            'shortUrl' => $shortUrl,
+            'qrCode' => $qrCode
         ]);
     }
 

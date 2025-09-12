@@ -47,6 +47,9 @@
             <a href="{{ $shortUrl }}" target="_blank" class="text-blue-600 hover:underline break-all">
                 {{ $shortUrl }}
             </a>
+            <div class="mt-4 flex justify-center">
+                {!! $qrCode !!}
+            </div>
         </div>
     @endisset
 </div>
