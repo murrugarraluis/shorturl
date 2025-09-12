@@ -2,15 +2,15 @@
 
 namespace App\Services;
 
-use SimpleSoftwareIO\QrCode\Facades\QrCode;
+use App\Contracts\QrCodeGeneratorInterface;
 
 class QrCodeService
 {
-    public function __construct()
+    public function __construct(private readonly QrCodeGeneratorInterface $qrCodeGenerator)
     {
     }
-    public function generate(string $url)
+    public function generate(string $url): string
     {
-        return QrCode::size(200)->generate($url);
+        return $this->qrCodeGenerator->generate($url);
     }
 }
