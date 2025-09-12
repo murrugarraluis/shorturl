@@ -4,9 +4,17 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\ShortUrlStoreRequest;
 use App\Models\ShortUrl;
+use App\Services\ShortUrlService;
 
 class ShortController extends Controller
 {
+    protected ShortUrlService $service;
+
+    public function __construct(ShortUrlService $service)
+    {
+        $this->service = $service;
+    }
+
     public function index()
     {
         return view('home');
@@ -14,11 +22,7 @@ class ShortController extends Controller
 
     public function store(ShortUrlStoreRequest $request)
     {
-        $code = ShortUrl::generateUniqueCode();
-        $short = ShortUrl::create([
-            'code' => $code,
-            'original_url' => $request->url,
-        ]);
+        $short = $this->service->create($request->input('url'));
 
         return view('home', [
             'shortUrl' => url("/r/{$short->code}")
