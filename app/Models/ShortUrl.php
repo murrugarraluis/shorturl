@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Str;
+use Throwable;
 
 class ShortUrl extends Model
 {
@@ -10,4 +12,9 @@ class ShortUrl extends Model
         'code',
         'original_url',
     ];
+
+    public static function generateUniqueCode(int $length = 6): string
+    {
+        return Str::random($length);
+    }
 }
