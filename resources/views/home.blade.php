@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="{{ app()->getLocale() }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ShortURL SSR</title>
+    <title>{{ __('shortener.title') }}</title>
     @vite('resources/css/app.css')
 </head>
 <body class="min-h-screen flex items-center justify-center bg-gray-100">
 <div class="w-full max-w-md p-6 bg-white rounded-2xl shadow-lg">
     <h1 class="text-2xl font-bold text-center text-gray-800 mb-6">
-        Acortador de URLs (SSR)
+        {{ __('shortener.title') }}
     </h1>
 
     <form method="POST" action="{{ url('/shortener') }}" class="flex flex-col gap-4">
@@ -17,7 +17,7 @@
         <input
             type="url"
             name="url"
-            placeholder="Pega tu URL aquí..."
+            placeholder="{{ __('shortener.placeholder') }}"
             value="{{ old('url') }}"
             required
             class="w-full px-4 py-2 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none"
@@ -27,7 +27,7 @@
             type="submit"
             class="w-full px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition"
         >
-            Shorten
+            {{ __('shortener.button') }}
         </button>
     </form>
 
@@ -43,7 +43,7 @@
 
     @isset($shortUrl)
         <div class="mt-6 p-4 border rounded-lg bg-green-50 border-green-300 text-green-800">
-            <p class="font-medium">¡Link acortado!</p>
+            <p class="font-medium">{{ __('shortener.success') }}</p>
             <a href="{{ $shortUrl }}" target="_blank" class="text-blue-600 hover:underline break-all">
                 {{ $shortUrl }}
             </a>
