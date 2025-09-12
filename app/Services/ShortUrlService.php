@@ -25,4 +25,9 @@ class ShortUrlService
             'original_url' => $originalUrl,
         ]);
     }
+
+    public function getShortUrlByCode(string $code): ShortUrl
+    {
+        return ShortUrl::where('code', $code)->firstOrFail();
+    }
 }

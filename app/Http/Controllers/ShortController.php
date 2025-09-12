@@ -31,7 +31,7 @@ class ShortController extends Controller
 
     public function redirect($code)
     {
-        $short = ShortUrl::where('code', $code)->firstOrFail();
+        $short = $this->service->getShortUrlByCode($code);
         return redirect($short->original_url);
     }
 }
