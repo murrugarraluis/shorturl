@@ -31,7 +31,9 @@ class ShortController extends Controller
         $shortUrl = $this->shortUrlService->generateShortUrl($request->input('url'));
         $qrCode = $this->qrCodeService->generate($shortUrl);
 
-        return view('home', compact('shortUrl', 'qrCode'));
+        return redirect()
+            ->route('home')
+            ->with(compact('shortUrl', 'qrCode'));
     }
 
     public function redirect($code)

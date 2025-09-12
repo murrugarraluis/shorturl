@@ -1,3 +1,8 @@
+@php
+    $shortUrl = session('shortUrl');
+    $qrCode = session('qrCode');
+@endphp
+
 <!DOCTYPE html>
 <html lang="{{ app()->getLocale() }}">
 <head>
@@ -41,7 +46,7 @@
         </div>
     @endif
 
-    @isset($shortUrl)
+    @if($shortUrl && $qrCode)
         <div class="mt-6 p-4 border rounded-lg bg-green-50 border-green-300 text-green-800">
             <p class="font-medium">{{ __('shortener.success') }}</p>
             <a href="{{ $shortUrl }}" target="_blank" class="text-blue-600 hover:underline break-all">
@@ -51,7 +56,7 @@
                 {!! $qrCode !!}
             </div>
         </div>
-    @endisset
+    @endif
 </div>
 </body>
 </html>
