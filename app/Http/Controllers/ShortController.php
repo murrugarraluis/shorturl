@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\ShortUrlStoreRequest;
 use App\Models\ShortUrl;
-use Illuminate\Http\Request;
 
 class ShortController extends Controller
 {
@@ -12,12 +12,8 @@ class ShortController extends Controller
         return view('home');
     }
 
-    public function store(Request $request)
+    public function store(ShortUrlStoreRequest $request)
     {
-        $request->validate([
-            'url' => 'required|url|max:2000'
-        ]);
-
         $code = ShortUrl::generateUniqueCode();
         $short = ShortUrl::create([
             'code' => $code,
