@@ -23,12 +23,12 @@ class ShortUrlService
         return ShortUrl::create([
             'code' => $code,
             'original_url' => $originalUrl,
+            'expires_at' => now()->addMinutes(15),
         ]);
     }
 
-    public function generateShortUrl(string $originalUrl): string
+    public function generateShortUrl(ShortUrl $shortUrl): string
     {
-        $shortUrl = $this->create($originalUrl);
         return url("/r/{$shortUrl->code}");
     }
 

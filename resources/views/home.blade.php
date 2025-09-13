@@ -1,4 +1,5 @@
 @php
+    $shortUrlModel = session('shortUrlModel');
     $shortUrl = session('shortUrl');
     $qrCode = session('qrCode');
     $qrCodePng = base64_encode(session('qrCodePng') ?? '');
@@ -131,6 +132,9 @@
                     📢 Telegram
                 </a>
             </div>
+            <p class="mt-4 text-sm text-center text-gray-500 dark:text-gray-400">
+                ⏳ Expira el {{ $shortUrlModel->expires_at->format('d/m/Y H:i') }}
+            </p>
         </div>
     @endif
 

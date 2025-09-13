@@ -37,13 +37,14 @@ class ShortController extends Controller
         try {
             $this->urlSafetyService->validateOrFail($url);
 
-            $shortUrl = $this->shortUrlService->generateShortUrl($url);
+            $shortUrlModel = $this->shortUrlService->create($url);
+            $shortUrl = $this->shortUrlService->generateShortUrl($shortUrlModel);
             $qrCode = $this->qrCodeService->generate($shortUrl);
             $qrCodePng = $this->qrCodeService->generate($shortUrl, 'png');
 
             return redirect()
                 ->route('home')
-                ->with(compact('shortUrl', 'qrCode', 'qrCodePng'));
+                ->with(compact('shortUrlModel','shortUrl', 'qrCode', 'qrCodePng'));
         } catch (UnsafeUrlException $e) {
             return back()->withErrors(['url' => $e->getMessage()]);
         }
