@@ -12,4 +12,5 @@ return [
     'error_private_ip' => 'Private URL not allowed.',
     'error_blocked_domain' => 'Blocked domain.',
     'error_blocked_extension' => 'File extension not allowed.',
+    'expired' => 'This link has expired.',
 ];
