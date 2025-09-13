@@ -7,5 +7,9 @@ return [
     'success' => 'Shortened link!',
     'error' => 'Something went wrong. Please try again.',
     'copy' => 'Copy',
-    'download_qr' => 'Download QR Code'
+    'download_qr' => 'Download QR Code',
+    'error_invalid_url' => 'Invalid URL.',
+    'error_private_ip' => 'Private URL not allowed.',
+    'error_blocked_domain' => 'Blocked domain.',
+    'error_blocked_extension' => 'File extension not allowed.',
 ];
