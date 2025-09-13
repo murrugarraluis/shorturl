@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Exceptions\UnsafeUrlException;
 use App\Http\Requests\ShortUrlStoreRequest;
+use App\Models\ShortUrl;
 use App\Services\QrCodeService;
 use App\Services\ShortUrlService;
 use App\Services\UrlSafetyService;
@@ -50,10 +51,8 @@ class ShortController extends Controller
         }
     }
 
-    public function redirectToOriginalURL($code)
+    public function redirectToOriginalURL(ShortUrl $shortUrl)
     {
-        $short = $this->shortUrlService->getShortUrlByCode($code);
-
-        return redirect($short->original_url);
+        return redirect($shortUrl->original_url);
     }
 }

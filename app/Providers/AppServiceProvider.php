@@ -4,6 +4,8 @@ namespace App\Providers;
 
 use App\Adapters\SimpleQrCodeAdapter;
 use App\Contracts\QrCodeGeneratorInterface;
+use App\Models\ShortUrl;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use SimpleSoftwareIO\QrCode\Generator;
 
@@ -24,6 +26,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        Route::bind('code', function (string $value) {
+            return ShortUrl::where('code', $value)->firstOrFail();
+        });
     }
 }
