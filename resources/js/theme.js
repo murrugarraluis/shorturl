@@ -8,6 +8,7 @@ function enableDarkMode(toggle) {
     document.documentElement.classList.add('dark');
     toggle.textContent = '☀️';
     localStorage.setItem('theme', 'dark');
+
 }
 
 function enableLightMode(toggle) {

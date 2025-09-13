@@ -56,7 +56,7 @@
 
     <!-- Errors -->
     @if ($errors->any())
-        <div class="mt-4 p-4 rounded-lg border shadow-sm
+        <div id="errors-box" class="mt-4 p-4 rounded-lg border shadow-sm
                 bg-red-100 border-red-300 text-red-800
                 dark:bg-red-900 dark:border-red-700 dark:text-red-200
                 animate-slideUp">
@@ -70,7 +70,7 @@
 
     <!-- Result -->
     @if($shortUrl && $qrCode)
-        <div class="mt-6 p-5 rounded-xl border shadow-md
+        <div id="result-card" class="mt-6 p-5 rounded-xl border shadow-md
                 bg-green-50 border-green-200 text-green-800
                 dark:bg-green-900 dark:border-green-700 dark:text-green-200
                 animate-fadeIn">
@@ -118,14 +118,14 @@
             <div class="mt-5 flex flex-wrap gap-2 justify-center text-sm">
                 <a href="https://wa.me/?text={{ urlencode($shortUrl) }}"
                    target="_blank"
-                   class="px-4 py-1.5 font-medium
+                   class="share-btn px-4 py-1.5 font-medium
                       bg-green-500 hover:bg-green-600
                       text-white rounded-lg shadow-sm transition">
                     💬 WhatsApp
                 </a>
                 <a href="https://t.me/share/url?url={{ urlencode($shortUrl) }}"
                    target="_blank"
-                   class="px-4 py-1.5 font-medium
+                   class=" share-btn px-4 py-1.5 font-medium
                       bg-blue-500 hover:bg-blue-600
                       text-white rounded-lg shadow-sm transition">
                     📢 Telegram
