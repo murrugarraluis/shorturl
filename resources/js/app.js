@@ -5,11 +5,14 @@ import {
     animateForm,
     animateResult,
     animateErrors,
-    animateShareButtons
+    animateShareButtons,
+    animateThemeToggle
 } from './animations';
 
 document.addEventListener('DOMContentLoaded', () => {
-    initThemeToggle('darkToggle');
+    initThemeToggle('darkToggle', (toggle, mode) => {
+        animateThemeToggle(toggle);
+    });
 
     animateTitle();
     animateForm();
