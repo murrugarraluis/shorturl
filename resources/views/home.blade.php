@@ -51,7 +51,6 @@
         <div class="mt-6 p-4 border rounded-lg bg-green-50 border-green-300 text-green-800">
             <p class="font-medium">{{ __('shortener.success') }}</p>
 
-            <!-- Link + botón copiar -->
             <div class="flex items-center gap-2 mt-2">
                 <a href="{{ $shortUrl }}" target="_blank"
                    class="text-blue-600 hover:underline break-all">
@@ -62,26 +61,23 @@
                     onclick="navigator.clipboard.writeText('{{ $shortUrl }}'); alert('✅ Copiado!');"
                     class="px-2 py-1 text-xs bg-blue-600 text-white rounded hover:bg-blue-700 transition"
                 >
-                    📋 {{ __('shortener.copy') ?? 'Copiar' }}
+                    📋 {{ __('shortener.copy') }}
                 </button>
             </div>
 
-            <!-- QR -->
             <div class="mt-4 flex justify-center">
                 {!! $qrCode !!}
             </div>
 
-            <!-- Descargar QR -->
             @isset($qrCodePng)
                 <div class="mt-2 flex justify-center">
                     <a href="data:image/png;base64,{{ $qrCodePng }}" download="qr.png"
                        class="px-3 py-1 text-sm bg-gray-700 text-white rounded hover:bg-gray-800 transition">
-                        ⬇️ {{ __('shortener.download_qr') ?? 'Descargar QR' }}
+                        ⬇️ {{ __('shortener.download_qr') }}
                     </a>
                 </div>
             @endisset
 
-            <!-- Compartir -->
             <div class="mt-4 flex flex-wrap gap-2 justify-center text-sm">
                 <a href="https://wa.me/?text={{ urlencode($shortUrl) }}"
                    target="_blank"
@@ -92,16 +88,6 @@
                    target="_blank"
                    class="px-3 py-1 bg-blue-500 text-white rounded hover:bg-blue-600">
                     Telegram
-                </a>
-                <a href="https://twitter.com/intent/tweet?url={{ urlencode($shortUrl) }}&text={{ urlencode(__('shortener.success')) }}"
-                   target="_blank"
-                   class="px-3 py-1 bg-sky-500 text-white rounded hover:bg-sky-600">
-                    X / Twitter
-                </a>
-                <a href="https://www.facebook.com/sharer/sharer.php?u={{ urlencode($shortUrl) }}"
-                   target="_blank"
-                   class="px-3 py-1 bg-blue-700 text-white rounded hover:bg-blue-800">
-                    Facebook
                 </a>
             </div>
         </div>
