@@ -20,7 +20,8 @@
         <h1 class="text-2xl font-bold text-gray-800 dark:text-gray-100">
             🔗 {{ __('shortener.title') }}
         </h1>
-        <button id="darkToggle" class="p-2 rounded-lg bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 transition">
+        <button id="darkToggle"
+                class="p-2 rounded-lg bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 transition">
             🌙
         </button>
     </div>
@@ -134,29 +135,6 @@
     @endif
 
 </div>
-
-<script>
-    // 🌙 Dark mode toggle
-    const toggle = document.getElementById('darkToggle');
-    const html = document.documentElement;
-
-    toggle.addEventListener('click', () => {
-        if (html.classList.contains('dark')) {
-            html.classList.remove('dark');
-            toggle.textContent = '🌙';
-            localStorage.setItem('theme', 'light');
-        } else {
-            html.classList.add('dark');
-            toggle.textContent = '☀️';
-            localStorage.setItem('theme', 'dark');
-        }
-    });
-
-    // Cargar preferencia guardada
-    if (localStorage.getItem('theme') === 'dark') {
-        html.classList.add('dark');
-        toggle.textContent = '☀️';
-    }
-</script>
+@vite('resources/js/app.js')
 </body>
 </html>
